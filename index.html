@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Account — Movbay</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f8fa;
+            color: #111;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #111;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            display: block;
+        }
+
+        .logo-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: -0.3px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 48px 16px 64px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+        }
+
+        .page-label span {
+            width: 6px;
+            height: 6px;
+            background: #e74c3c;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .warning-box {
+            background: #fff8f7;
+            border: 1px solid #fde8e6;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 28px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .warning-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .warning-box p {
+            font-size: 13.5px;
+            color: #c0392b;
+            line-height: 1.55;
+        }
+
+        .warning-box strong {
+            font-weight: 600;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 7px;
+            letter-spacing: 0.1px;
+        }
+
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14.5px;
+            color: #111;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.15s;
+            font-family: inherit;
+            appearance: none;
+        }
+
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #111;
+        }
+
+        input[type="email"]::placeholder,
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.5;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: #111;
+        }
+
+        .checkbox-row label {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 400;
+            color: #555;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background: #333;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .data-list {
+            background: #f7f8fa;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .data-list p {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .data-list ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .data-list ul li {
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .data-list ul li::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: #bbb;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #f0fdf4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-screen h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        .success-screen p {
+            font-size: 14.5px;
+            color: #666;
+            line-height: 1.6;
+            max-width: 380px;
+            margin: 0 auto 6px;
+        }
+
+        .ref-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-family: monospace;
+            color: #555;
+            margin-top: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            border-top: 1px solid #e8e8e8;
+            background: #fff;
+        }
+
+        footer p {
+            font-size: 12.5px;
+            color: #bbb;
+        }
+
+        footer a {
+            color: #888;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            main {
+                padding: 32px 16px 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="#">
+            <span class="logo-name">Movbay</span>
+        </a>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="page-label">
+                <span></span>
+                Account Management
+            </div>
+
+            <h1>Request account deletion</h1>
+            <p class="subtitle">
+                You can request the permanent deletion of your Movbay account and all associated data. We'll process
+                your request within 30 days.
+            </p>
+
+            <div class="warning-box">
+                <svg class="warning-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 2L1.5 17h17L10 2z" stroke="#e74c3c" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M10 8v4M10 14v1" stroke="#e74c3c" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <p><strong>This action is permanent.</strong> Once processed, your account, profile, activity history,
+                    listings, messages, and all stored data will be deleted and cannot be recovered.</p>
+            </div>
+
+            <div class="card" id="form-card">
+
+                <div class="data-list">
+                    <p>Data that will be deleted:</p>
+                    <ul>
+                        <li>Account profile and personal information</li>
+                        <li>Listings, bookings, and transaction history</li>
+                        <li>Messages and notifications</li>
+                        <li>Uploaded files and media</li>
+                        <li>Preferences and app settings</li>
+                    </ul>
+                </div>
+
+                <form id="delete-form" novalidate>
+
+                    <div class="form-group">
+                        <label for="email">Email address on your account</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                            required />
+                        <p class="hint">Must match the email you registered with.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Reason for deletion</label>
+                        <select id="reason-select" name="reason_select">
+                            <option value="">Select a reason (optional)</option>
+                            <option value="No longer using the app">No longer using the app</option>
+                            <option value="Privacy concerns">Privacy concerns</option>
+                            <option value="Switching to another service">Switching to another service</option>
+                            <option value="Too many notifications">Too many notifications</option>
+                            <option value="Technical issues">Technical issues</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Additional comments <span
+                                style="font-weight:400;color:#bbb">(optional)</span></label>
+                        <textarea id="reason" name="reason"
+                            placeholder="Tell us anything else you'd like us to know..."></textarea>
+                    </div>
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="confirm" name="confirm" required />
+                        <label for="confirm">I understand that this action is permanent and irreversible. All my data
+                            will be deleted and my account cannot be recovered.</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submit-btn" disabled>
+                        <div class="spinner" id="spinner"></div>
+                        <span id="btn-text">Submit deletion request</span>
+                    </button>
+
+                </form>
+
+                <div class="success-screen" id="success-screen">
+                    <div class="success-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 14l5.5 5.5L22 9" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h2>Request submitted</h2>
+                    <p>We've received your account deletion request. You'll receive a confirmation email shortly.</p>
+                    <p>Your data will be permanently deleted within <strong>30 days</strong>.</p>
+                    <div class="ref-tag" id="ref-tag"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            &copy; 2025 Movbay &nbsp;&middot;&nbsp;
+            <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp;
+            <a href="#">Terms of Service</a> &nbsp;&middot;&nbsp;
+            <a href="mailto:support@movbay.com">support@movbay.com</a>
+        </p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('delete-form');
+        const emailInput = document.getElementById('email');
+        const reasonSelect = document.getElementById('reason-select');
+        const reasonTextarea = document.getElementById('reason');
+        const confirmCheckbox = document.getElementById('confirm');
+        const submitBtn = document.getElementById('submit-btn');
+        const spinner = document.getElementById('spinner');
+        const btnText = document.getElementById('btn-text');
+        const successScreen = document.getElementById('success-screen');
+        const refTag = document.getElementById('ref-tag');
+
+        function validateEmail(v) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+        }
+
+        function updateSubmitState() {
+            const emailOk = validateEmail(emailInput.value);
+            const checked = confirmCheckbox.checked;
+            submitBtn.disabled = !(emailOk && checked);
+        }
+
+        emailInput.addEventListener('input', updateSubmitState);
+        confirmCheckbox.addEventListener('change', updateSubmitState);
+
+        function buildReason() {
+            const selected = reasonSelect.value;
+            const extra = reasonTextarea.value.trim();
+            if (selected && extra) return selected + ' — ' + extra;
+            if (selected) return selected;
+            if (extra) return extra;
+            return 'No reason provided';
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+            if (!validateEmail(email)) {
+                emailInput.focus();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.textContent = 'Submitting...';
+
+            const payload = {
+                email: email,
+                reason: buildReason(),
+            };
+
+            try {
+                const res = await fetch('https://api.movbay.com/users/request-delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.message || 'Something went wrong. Please try again.');
+                }
+
+                form.style.display = 'none';
+                successScreen.style.display = 'block';
+                const ref = 'REQ-' + Date.now().toString(36).toUpperCase();
+                refTag.textContent = 'Reference: ' + ref;
+
+            } catch (err) {
+                spinner.style.display = 'none';
+                btnText.textContent = 'Submit deletion request';
+                submitBtn.disabled = false;
+
+                const msg = err.message || 'Something went wrong. Please try again.';
+                alert(msg);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
